@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailAI Platform - Railway Infrastructure BIM × AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG Icons -->
+<svg style="display:none;">
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+</svg>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen" class="login-screen">
+  <div class="login-container">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="login-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#1a365d"/><path d="M12 34V14h6l8 12V14h6v20h-6l-8-12v12z" fill="#fff"/></svg>
+        </div>
+        <h1 data-i18n="login.title">RailAI Platform</h1>
+        <p class="login-tagline" data-i18n="login.subtitle">철도 인프라 BIM × AI 융합 플랫폼</p>
+        <p class="login-powered" data-i18n="login.powered">Powered by Doaz Inc.</p>
+      </div>
+      <div class="login-features">
+        <div class="login-feature"><span class="feature-icon">&#9670;</span> IFC4.3 Rail 네이티브 파서</div>
+        <div class="login-feature"><span class="feature-icon">&#9670;</span> 4중 엔진 교차검증 아키텍처</div>
+        <div class="login-feature"><span class="feature-icon">&#9670;</span> KDS 47 Rule-as-Code</div>
+        <div class="login-feature"><span class="feature-icon">&#9670;</span> 5D 원가 × 4D 공정 통합</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-form-wrap">
+        <div class="login-lang-toggle" onclick="toggleLang()"><span id="login-lang-flag">KO</span></div>
+        <h2 style="margin-bottom:24px;font-size:20px;font-weight:600;color:var(--gray-800);" data-i18n="login.signin">로그인</h2>
+        <div class="login-field">
+          <label data-i18n="login.email">이메일</label>
+          <input type="email" id="login-email" value="reviewer@kr.go.kr" data-i18n-placeholder="login.email.placeholder">
+        </div>
+        <div class="login-field">
+          <label data-i18n="login.password">비밀번호</label>
+          <input type="password" id="login-pw" value="demo1234" data-i18n-placeholder="login.password.placeholder">
+        </div>
+        <button class="btn btn-primary login-btn" id="login-btn" onclick="simulateLogin()" data-i18n="login.signin">로그인</button>
+        <div class="login-divider"><span data-i18n="login.or">또는</span></div>
+        <button class="btn btn-outline login-sso" onclick="simulateLogin()" data-i18n="login.sso.microsoft">Microsoft 계정으로 로그인</button>
+        <div class="login-links">
+          <a href="#" onclick="simulateLogin();return false;" data-i18n="login.demo">데모 체험하기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app" class="main-app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo" onclick="switchView('dashboard')">
+        <svg width="28" height="28" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#1a365d"/><path d="M12 34V14h6l8 12V14h6v20h-6l-8-12v12z" fill="#fff"/></svg>
+        <span class="sidebar-title">RailAI</span>
+      </div>
+    </div>
+
+    <!-- Project Selector -->
+    <div class="project-selector" onclick="toggleProjectDrop()">
+      <div class="project-info">
+        <div class="project-name" id="current-project-name">중앙선 3공구 (죽령터널)</div>
+        <div class="project-code">RAIL-2026-003</div>
+      </div>
+      <svg class="sidebar-chevron"><use href="#i-chevron-down"/></svg>
+    </div>
+    <div class="project-dropdown" id="project-dropdown" style="display:none;">
+      <div class="project-dropdown-item active" onclick="selectProject(0)">
+        <strong>중앙선(도담~영천) 제3공구</strong><br><small>RAIL-2026-003 · 시공시행 · 38%</small>
+      </div>
+      <div class="project-dropdown-item" onclick="selectProject(1)">
+        <strong>수도권 GTX-C 제2공구</strong><br><small>GTX-2026-002 · 설계 · 15%</small>
+      </div>
+      <div class="project-dropdown-item" onclick="selectProject(2)">
+        <strong>동해선(포항~삼척) 제1공구</strong><br><small>RAIL-2025-011 · 준공 · 92%</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Workspace</div>
+      <a class="nav-item active" id="nav-dashboard" onclick="switchView('dashboard')">
+        <svg><use href="#i-grid"/></svg><span data-i18n="nav.dashboard">통합 대시보드</span>
+      </a>
+
+      <div class="nav-group-label">Core</div>
+      <a class="nav-item" id="nav-bimhub" onclick="switchView('bimhub')">
+        <svg><use href="#i-box"/></svg><span data-i18n="nav.bimhub">BIM 모델 허브</span>
+      </a>
+      <a class="nav-item" id="nav-bimqa" onclick="switchView('bimqa')">
+        <svg><use href="#i-message"/></svg><span data-i18n="nav.bimqa">BIM Q&A 봇</span>
+      </a>
+
+      <div class="nav-group-label" data-i18n="nav.modules">AI 모듈</div>
+      <a class="nav-item" id="nav-ifc-qaqc" onclick="switchView('ifc-qaqc')">
+        <svg><use href="#i-check"/></svg><span data-i18n="nav.ifc-qaqc">IFC QA/QC</span>
+      </a>
+      <a class="nav-item" id="nav-cost-ai" onclick="switchView('cost-ai')">
+        <svg><use href="#i-bar-chart"/></svg><span data-i18n="nav.cost-ai">Cost AI (5D)</span>
+      </a>
+      <a class="nav-item" id="nav-design-intel" onclick="switchView('design-intel')">
+        <svg><use href="#i-cpu"/></svg><span data-i18n="nav.design-intel">Design Intelligence</span>
+      </a>
+      <a class="nav-item" id="nav-schedule-rail" onclick="switchView('schedule-rail')">
+        <svg><use href="#i-calendar"/></svg><span data-i18n="nav.schedule-rail">ScheduleAI Rail</span>
+      </a>
+      <a class="nav-item" id="nav-safety-rail" onclick="switchView('safety-rail')">
+        <svg><use href="#i-shield"/></svg><span data-i18n="nav.safety-rail">Safety AIgent Rail</span>
+      </a>
+      <a class="nav-item" id="nav-geo-rail" onclick="switchView('geo-rail')">
+        <svg><use href="#i-map"/></svg><span data-i18n="nav.geo-rail">GeoAI Rail</span>
+      </a>
+
+      <div class="nav-group-label">Settings</div>
+      <a class="nav-item" id="nav-admin-users" onclick="switchView('admin-users')">
+        <svg><use href="#i-users"/></svg><span data-i18n="nav.admin.users">사용자 관리</span>
+      </a>
+      <a class="nav-item" id="nav-project-settings" onclick="switchView('project-settings')">
+        <svg><use href="#i-settings"/></svg><span data-i18n="nav.admin.project">프로젝트 설정</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title" id="topbar-title" data-i18n="nav.dashboard">통합 대시보드</span>
+    </div>
+    <div class="topbar-center">
+      <div class="topbar-search" onclick="openCommandPalette()">
+        <svg><use href="#i-search"/></svg>
+        <span data-i18n="topbar.search">BIM 모델, 법규, 내역, AI 분석 검색...</span>
+        <kbd>Ctrl+K</kbd>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-online"><span class="online-dot"></span><span id="online-count">7</span><span data-i18n="topbar.online">명 접속 중</span></div>
+      <button class="topbar-icon-btn" onclick="toggleNotifications()"><svg><use href="#i-bell"/></svg><span class="notif-badge" id="notif-badge">3</span></button>
+      <button class="topbar-icon-btn" onclick="toggleLang()"><span id="lang-flag" style="font-size:12px;font-weight:600;">KO</span></button>
+      <div class="topbar-avatar" onclick="toggleProfileMenu()">박<span class="avatar-status"></span></div>
+    </div>
+  </header>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notification-panel" id="notification-panel" style="display:none;">
+    <div class="notif-header">
+      <h3 data-i18n="notif.title">알림</h3>
+      <button class="btn-text" onclick="markAllRead()" data-i18n="notif.markall">모두 읽음</button>
+    </div>
+    <div id="notif-list"></div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="cmd-overlay" id="cmd-overlay" style="display:none;" onclick="closeCommandPalette()">
+    <div class="cmd-palette" onclick="event.stopPropagation()">
+      <div class="cmd-input-wrap">
+        <svg><use href="#i-search"/></svg>
+        <input type="text" id="cmd-input" data-i18n-placeholder="cmd.placeholder" oninput="searchCommands(this.value)">
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENT AREA ===== -->
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="view-header">
+        <div><h1 data-i18n="dash.title">RailAI 통합 대시보드</h1>
+        <p class="view-subtitle" data-i18n="dash.subtitle">IFC4.3 Rail 기반 4중 엔진 AI 분석 플랫폼</p></div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon blue"><svg><use href="#i-box"/></svg></div><div class="kpi-value" id="kpi-models">12</div><div class="kpi-label" data-i18n="dash.kpi.models">IFC 검증 모델</div></div>
+        <div class="kpi-card"><div class="kpi-icon green"><svg><use href="#i-check"/></svg></div><div class="kpi-value" id="kpi-compliance">94.2%</div><div class="kpi-label" data-i18n="dash.kpi.compliance">법규 적합률</div></div>
+        <div class="kpi-card"><div class="kpi-icon orange"><svg><use href="#i-bar-chart"/></svg></div><div class="kpi-value" id="kpi-cost">2,771</div><div class="kpi-label" data-i18n="dash.kpi.cost">원가 산출 건수</div></div>
+        <div class="kpi-card"><div class="kpi-icon teal"><svg><use href="#i-shield"/></svg></div><div class="kpi-value" id="kpi-safety">91.5</div><div class="kpi-label" data-i18n="dash.kpi.safety">안전 점수</div></div>
+        <div class="kpi-card"><div class="kpi-icon purple"><svg><use href="#i-zap"/></svg></div><div class="kpi-value" id="kpi-analysis">847</div><div class="kpi-label" data-i18n="dash.kpi.analysis">AI 분석 건수</div></div>
+        <div class="kpi-card"><div class="kpi-icon red"><svg><use href="#i-alert"/></svg></div><div class="kpi-value" id="kpi-issues">5</div><div class="kpi-label" data-i18n="dash.kpi.issues">미해결 이슈</div></div>
+      </div>
+
+      <!-- Engine Monitor + Alerts -->
+      <div class="dashboard-grid-2col">
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.engine.title">4중 엔진 상태 모니터</h3></div>
+          <div class="card-body" id="engine-monitor"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.alerts.title">AI 프로액티브 알림</h3><a class="link-btn" data-i18n="dash.alerts.viewall">모두 보기</a></div>
+          <div class="card-body" id="ai-alerts-panel"></div>
+        </div>
+      </div>
+
+      <!-- Phase Timeline -->
+      <div class="card">
+        <div class="card-header"><h3 data-i18n="dash.phase.title">프로젝트 단계별 진행 현황</h3><span class="phase-overall" id="phase-overall"></span></div>
+        <div class="card-body" id="phase-timeline"></div>
+      </div>
+
+      <!-- Module Quick Launch + Cost Distribution -->
+      <div class="dashboard-grid-2col">
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.modules.title">AI 모듈 Quick Launch</h3></div>
+          <div class="card-body" id="module-quick-launch"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.cost.title">공종별 비용 분포</h3></div>
+          <div class="card-body" id="cost-distribution"></div>
+        </div>
+      </div>
+
+      <!-- Activity Log + WBS Summary -->
+      <div class="dashboard-grid-2col">
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.activity.title">최근 AI 활동 로그</h3></div>
+          <div class="card-body" id="activity-log"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 data-i18n="dash.wbs.title">WBS 주요 항목 현황</h3></div>
+          <div class="card-body" id="wbs-summary"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIM HUB -->
+    <div class="view" id="view-bimhub">
+      <div class="view-header">
+        <div><h1 data-i18n="bimhub.title">BIM 모델 허브</h1>
+        <p class="view-subtitle" data-i18n="bimhub.subtitle">IFC4.3 Rail 모델 및 프로젝트 문서를 중앙 관리합니다.</p></div>
+        <div class="view-actions">
+          <button class="btn btn-outline" data-i18n="bimhub.aisearch">AI 검색</button>
+          <button class="btn btn-primary" data-i18n="bimhub.upload">IFC 모델 업로드</button>
+        </div>
+      </div>
+      <div class="tab-bar" id="bimhub-tabs"></div>
+      <div class="table-wrap" id="bimhub-table"></div>
+    </div>
+
+    <!-- BIM Q&A BOT -->
+    <div class="view" id="view-bimqa">
+      <div class="view-header">
+        <div><h1 data-i18n="qa.title">BIM Q&A 봇</h1>
+        <p class="view-subtitle" data-i18n="qa.subtitle">IFC4.3 Rail 데이터 기반 자연어 질의응답</p></div>
+      </div>
+      <div class="qa-container">
+        <div class="qa-chat" id="qa-chat">
+          <div class="qa-welcome" id="qa-welcome"></div>
+        </div>
+        <div class="qa-input-area">
+          <input type="text" id="qa-input" data-i18n-placeholder="qa.placeholder" onkeydown="if(event.key==='Enter')sendQA()">
+          <button class="btn btn-primary" onclick="sendQA()" data-i18n="qa.send">전송</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IFC QA/QC -->
+    <div class="view" id="view-ifc-qaqc">
+      <div class="view-header">
+        <div><h1 data-i18n="qaqc.title">IFC QA/QC — BIM 성과품 자동 검증</h1>
+        <p class="view-subtitle" data-i18n="qaqc.subtitle">IFC4.3 Rail 모델의 데이터 완전성, 속성 누락, 공간 구조 무결성을 AI가 자동 검증합니다.</p></div>
+      </div>
+      <div class="module-content" id="qaqc-content"></div>
+    </div>
+
+    <!-- COST AI -->
+    <div class="view" id="view-cost-ai">
+      <div class="view-header">
+        <div><h1 data-i18n="cost.title">Cost AI — 5D 원가 지능 엔진</h1>
+        <p class="view-subtitle" data-i18n="cost.subtitle">IFC 모델의 기하학적 정보에서 물량을 자동 산출하고, 단가 DB와 결합하여 공사비를 자동 추정합니다.</p></div>
+      </div>
+      <div class="module-content" id="cost-content"></div>
+    </div>
+
+    <!-- DESIGN INTELLIGENCE -->
+    <div class="view" id="view-design-intel">
+      <div class="view-header">
+        <div><h1 data-i18n="design.title">Design Intelligence — 철도 설계 AI</h1>
+        <p class="view-subtitle" data-i18n="design.subtitle">KDS 47 철도설계기준을 IFC 모델의 모든 객체에 자동 대조합니다.</p></div>
+      </div>
+      <div class="module-content" id="design-content"></div>
+    </div>
+
+    <!-- SCHEDULE AI RAIL -->
+    <div class="view" id="view-schedule-rail">
+      <div class="view-header">
+        <div><h1 data-i18n="schedule.title">ScheduleAI Rail — 선형 공정 최적화</h1>
+        <p class="view-subtitle" data-i18n="schedule.subtitle">LOB + CPM 하이브리드 엔진으로 선형 구간별 공정을 자동 생성합니다.</p></div>
+      </div>
+      <div class="module-content" id="schedule-content"></div>
+    </div>
+
+    <!-- SAFETY AIGENT RAIL -->
+    <div class="view" id="view-safety-rail">
+      <div class="view-header">
+        <div><h1 data-i18n="safety.title">Safety AIgent Rail — 철도 안전 AI</h1>
+        <p class="view-subtitle" data-i18n="safety.subtitle">IFC 모델과 공정 데이터에서 공종별 위험요소를 자동 식별하고 안전 대책을 생성합니다.</p></div>
+      </div>
+      <div class="module-content" id="safety-content"></div>
+    </div>
+
+    <!-- GEOAI RAIL -->
+    <div class="view" id="view-geo-rail">
+      <div class="view-header">
+        <div><h1 data-i18n="geo.title">GeoAI Rail — 지반-철도 통합 파이프라인</h1>
+        <p class="view-subtitle" data-i18n="geo.subtitle">지반 조건 → 기초/터널 설계 → 선형 최적화 → 공정·원가 영향의 End-to-End 파이프라인</p></div>
+      </div>
+      <div class="module-content" id="geo-content"></div>
+    </div>
+
+    <!-- USER MANAGEMENT -->
+    <div class="view" id="view-admin-users">
+      <div class="view-header">
+        <div><h1 data-i18n="users.title">사용자 관리</h1>
+        <p class="view-subtitle" data-i18n="users.subtitle">플랫폼 사용자 계정 및 권한을 관리합니다.</p></div>
+        <div class="view-actions"><button class="btn btn-primary" data-i18n="users.add">+ 사용자 추가</button></div>
+      </div>
+      <div class="table-wrap" id="users-table"></div>
+    </div>
+
+    <!-- PROJECT SETTINGS -->
+    <div class="view" id="view-project-settings">
+      <div class="view-header">
+        <div><h1 data-i18n="projsettings.title">프로젝트 설정</h1>
+        <p class="view-subtitle" data-i18n="projsettings.subtitle">현재 프로젝트의 상세 설정을 관리합니다.</p></div>
+      </div>
+      <div class="settings-content" id="project-settings-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
